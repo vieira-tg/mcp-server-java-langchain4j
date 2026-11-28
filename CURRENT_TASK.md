@@ -1,0 +1,90 @@
+# CURRENT_TASK.md — quadro de trabalho
+
+Atualize este arquivo ao concluir cada etapa. Marque `[x]` apenas quando a verificação indicada
+tiver sido executada.
+
+## Etapa 0 — Base documental e estrutura
+
+- [x] Criar `AI_RULES.md`, `ARCHITECTURE.md`, `CONTEXT.md` e `CURRENT_TASK.md`.
+- [x] Definir o par de versões LangChain4j 1.24.0 + comunidade 1.24.0-beta34.
+- [x] Criar o POM pai multi-módulo com Java 21.
+- [x] Criar `.env.example`, `.gitignore`, `.dockerignore` e `docs/`.
+
+## Etapa 1 — Servidor MCP
+
+- [x] Criar domínio em records e carga de `catalogo.json`/`pedidos.json`.
+- [x] Implementar `consultar_estoque`, `buscar_pedido` e `consultar_cep`.
+- [x] Implementar `ViaCepClient` com timeout e tratamento de erro.
+- [x] Criar `main` explícita com `McpServer` e `StdioMcpServerTransport`.
+- [x] Configurar logs em stderr e JAR executável com shade.
+- [x] Testar tools diretamente e CEP com WireMock.
+- [x] Rodar `mvn -pl servidor verify`.
+
+## Etapa 2 — Cliente demo
+
+- [x] Criar CLI com `DefaultMcpClient`, `StdioMcpTransport` e `McpToolProvider`.
+- [x] Integrar `AiServices` com `OllamaChatModel`.
+- [x] Documentar variáveis de ambiente e execução.
+- [x] Rodar `mvn -pl cliente-demo verify` (com o servidor já empacotado no reactor).
+- [x] Validar o caminho completo com um mock da API do Ollama (`ClienteDemoE2EIT`).
+- [ ] Validar uma conversa real com Ollama local (`llama3.1:8b` ou modelo equivalente).
+
+## Etapa 3 — Teste de integração stdio
+
+- [x] Subir o JAR do servidor pelo cliente MCP.
+- [x] Listar as três tools.
+- [x] Chamar cada tool e validar os resultados.
+- [x] Usar WireMock para o CEP no subprocesso.
+- [x] Rodar `mvn clean verify`.
+
+## Etapa 4 — Infra e entrega
+
+- [x] Dockerfile multi-stage com JRE 21.
+- [x] `docker-compose.yml` para Ollama (sem serviço de servidor stdio).
+- [x] Workflow do GitHub Actions com build, testes e imagem Docker.
+- [x] README completo com diagrama, Inspector, Claude Desktop, Claude Code, tabela comparativa e
+      nota sobre o status beta.
+- [x] `LICENSE` MIT, `.env.example` e links.
+- [x] Validar no MCP Inspector (CLI oficial: `initialize`, `tools/list`, `tools/call`).
+- [ ] Validar o cliente com Ollama local.
+- [ ] CI verde após o push.
+
+## Comandos de verificação
+
+```bash
+# Build e testes completos
+mvn clean verify
+
+# JAR do servidor
+mvn -pl servidor package
+java -jar servidor/target/servidor-all.jar
+
+# Inspector (CLI)
+npx @modelcontextprotocol/inspector --cli java -jar servidor/target/servidor-all.jar --method tools/list
+
+# Inspector (UI)
+npx @modelcontextprotocol/inspector java -jar servidor/target/servidor-all.jar
+
+# Cliente demo (Ollama local)
+mvn clean package
+java -jar cliente-demo/target/cliente-demo-all.jar
+```
+
+## Última validação local
+
+- `mvn clean verify`: **SUCCESS** (24 testes unitários no servidor + 2 testes de integração).
+- MCP Inspector CLI:
+  - `tools/list`: 3 tools com schema correto.
+  - `consultar_estoque`: `AUR-0001`, 12 unidades, R$ 49,90.
+  - `buscar_pedido`: `PED-2026-0004`, status `PAGO`, total R$ 108,40.
+  - `consultar_cep`: ViaCEP real retornou Avenida Paulista, Bela Vista, São Paulo/SP.
+- stdout do servidor: somente linhas JSON-RPC; logs em stderr.
+- Cliente E2E com Ollama simulado: `ClienteDemoE2EIT` passou (2 chamadas `/api/chat`).
+- Docker: `docker build -t loja-aurora-mcp .` concluído com sucesso.
+
+## Bloqueios e dúvidas
+
+- Nenhum bloqueio técnico no código.
+- O módulo de servidor é comunitário e beta; qualquer atualização de versão exige nova validação do
+  par núcleo/comunidade e do protocolo.
+- A validação com Ollama depende de o modelo local estar baixado e com tool calling.
