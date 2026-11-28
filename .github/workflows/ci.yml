@@ -9,6 +9,8 @@ on:
 
 permissions:
   contents: read
+  # Necessário para o cache Maven (setup-java) e o cache de camadas do Docker.
+  actions: write
 
 concurrency:
   group: ci-${{ github.ref }}
