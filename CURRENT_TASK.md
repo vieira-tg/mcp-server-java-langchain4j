@@ -46,8 +46,9 @@ tiver sido executada.
       nota sobre o status beta.
 - [x] `LICENSE` MIT, `.env.example` e links.
 - [x] Validar no MCP Inspector (CLI oficial: `initialize`, `tools/list`, `tools/call`).
-- [ ] Validar o cliente com Ollama local.
-- [ ] CI verde após o push.
+- [x] Validar o caminho do cliente com a API do Ollama simulada (E2E).
+- [ ] Validar o cliente com um modelo real no Ollama local.
+- [x] CI verde após o push.
 
 ## Comandos de verificação
 
@@ -80,11 +81,18 @@ java -jar cliente-demo/target/cliente-demo-all.jar
   - `consultar_cep`: ViaCEP real retornou Avenida Paulista, Bela Vista, São Paulo/SP.
 - stdout do servidor: somente linhas JSON-RPC; logs em stderr.
 - Cliente E2E com Ollama simulado: `ClienteDemoE2EIT` passou (2 chamadas `/api/chat`).
-- Docker: `docker build -t loja-aurora-mcp .` concluído com sucesso.
+- Docker: `docker build -t loja-aurora-mcp .` concluído com sucesso; imagem respondeu a
+  `tools/list` via Inspector.
+- GitHub Actions: workflow `CI` #1 concluído com sucesso nos jobs **Build e testes** e
+  **Imagem Docker** (commit `18b55c2`).
 
 ## Bloqueios e dúvidas
 
 - Nenhum bloqueio técnico no código.
 - O módulo de servidor é comunitário e beta; qualquer atualização de versão exige nova validação do
   par núcleo/comunidade e do protocolo.
-- A validação com Ollama depende de o modelo local estar baixado e com tool calling.
+- A validação com um modelo **real** no Ollama não foi executada neste ambiente: o disco `C:` ficou
+  sem espaço durante o download da imagem `ollama/ollama` e o Docker retornou
+  `read-only file system`. O caminho completo do cliente foi coberto pelo `ClienteDemoE2EIT`, que
+  simula a API do Ollama e executa a tool real no servidor stdio. Para fechar essa validação, rode
+  localmente `ollama pull llama3.1:8b` e `java -jar cliente-demo/target/cliente-demo-all.jar`.
