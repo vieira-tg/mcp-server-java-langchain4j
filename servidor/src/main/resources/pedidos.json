@@ -1,0 +1,77 @@
+[
+  {
+    "numero": "PED-2026-0001",
+    "cliente": "Mariana Alves",
+    "data": "2026-11-02",
+    "status": "ENVIADO",
+    "itens": [
+      {
+        "sku": "AUR-0001",
+        "quantidade": 2,
+        "precoUnitario": 49.90
+      }
+    ],
+    "total": 99.80,
+    "cepEntrega": "01310-100"
+  },
+  {
+    "numero": "PED-2026-0002",
+    "cliente": "João Pedro Lima",
+    "data": "2026-11-10",
+    "status": "EM_SEPARACAO",
+    "itens": [
+      {
+        "sku": "AUR-0004",
+        "quantidade": 1,
+        "precoUnitario": 89.00
+      },
+      {
+        "sku": "AUR-0006",
+        "quantidade": 1,
+        "precoUnitario": 39.90
+      }
+    ],
+    "total": 128.90,
+    "cepEntrega": "20040-020"
+  },
+  {
+    "numero": "PED-2026-0003",
+    "cliente": "Ana Beatriz Souza",
+    "data": "2026-11-18",
+    "status": "ENTREGUE",
+    "itens": [
+      {
+        "sku": "AUR-0002",
+        "quantidade": 1,
+        "precoUnitario": 129.90
+      },
+      {
+        "sku": "AUR-0005",
+        "quantidade": 2,
+        "precoUnitario": 34.90
+      }
+    ],
+    "total": 199.70,
+    "cepEntrega": "30140-071"
+  },
+  {
+    "numero": "PED-2026-0004",
+    "cliente": "Carlos Eduardo Nunes",
+    "data": "2026-11-25",
+    "status": "PAGO",
+    "itens": [
+      {
+        "sku": "AUR-0001",
+        "quantidade": 1,
+        "precoUnitario": 49.90
+      },
+      {
+        "sku": "AUR-0003",
+        "quantidade": 3,
+        "precoUnitario": 19.50
+      }
+    ],
+    "total": 108.40,
+    "cepEntrega": "80020-310"
+  }
+]

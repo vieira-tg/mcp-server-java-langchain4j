@@ -1,0 +1,50 @@
+[
+  {
+    "sku": "AUR-0001",
+    "nome": "Caneca de cerâmica Aurora",
+    "descricao": "Caneca artesanal de cerâmica esmaltada, capacidade de 300 ml.",
+    "preco": 49.90,
+    "quantidadeEstoque": 12,
+    "categoria": "Casa"
+  },
+  {
+    "sku": "AUR-0002",
+    "nome": "Bandeja de madeira reflorestada",
+    "descricao": "Bandeja retangular em madeira reflorestada com acabamento natural.",
+    "preco": 129.90,
+    "quantidadeEstoque": 4,
+    "categoria": "Casa"
+  },
+  {
+    "sku": "AUR-0003",
+    "nome": "Sabonete artesanal de lavanda",
+    "descricao": "Sabonete vegetal com óleo essencial de lavanda, 90 g.",
+    "preco": 19.50,
+    "quantidadeEstoque": 0,
+    "categoria": "Banho"
+  },
+  {
+    "sku": "AUR-0004",
+    "nome": "Bolsa de algodão cru",
+    "descricao": "Bolsa reutilizável de algodão cru com alças reforçadas.",
+    "preco": 89.00,
+    "quantidadeEstoque": 7,
+    "categoria": "Acessórios"
+  },
+  {
+    "sku": "AUR-0005",
+    "nome": "Caderno de papel reciclado",
+    "descricao": "Caderno A5 com 120 páginas de papel reciclado e capa kraft.",
+    "preco": 34.90,
+    "quantidadeEstoque": 21,
+    "categoria": "Papelaria"
+  },
+  {
+    "sku": "AUR-0006",
+    "nome": "Jogo de porta-copos em cortiça",
+    "descricao": "Conjunto com quatro porta-copos de cortiça natural.",
+    "preco": 39.90,
+    "quantidadeEstoque": 9,
+    "categoria": "Casa"
+  }
+]
