@@ -62,7 +62,8 @@ Os roteiros completos, critérios de aprovação e template de registro estão e
 - [ ] Cliente demo com modelo real no Ollama.
 - [ ] Claude Desktop.
 - [ ] Claude Code.
-- [ ] ViaCEP real e cenário de indisponibilidade.
+- [x] ViaCEP real (`consultar_cep` com `01310-100`).
+- [ ] Cenário de indisponibilidade da ViaCEP.
 - [ ] Preencher a tabela de registro da validação manual.
 
 ## Comandos de verificação

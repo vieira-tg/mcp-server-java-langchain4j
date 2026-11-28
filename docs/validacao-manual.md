@@ -18,7 +18,7 @@ pessoa, com o resultado registrado no final.
 
 ### Manual
 
-- Inspector na interface web.
+- Inspector pela CLI e pela interface web.
 - Conversa real com um modelo no Ollama local.
 - Claude Desktop.
 - Claude Code.
@@ -26,7 +26,7 @@ pessoa, com o resultado registrado no final.
 - Execução do container com entrada interativa.
 
 > Os testes manuais não bloqueiam o CI. Eles fecham a validação de integração do projeto e devem ser
-> registrados na seção 8.
+> registrados na seção 9.
 
 ## 2. Pré-requisitos
 
@@ -35,8 +35,8 @@ pessoa, com o resultado registrado no final.
 - Node.js/npx para o MCP Inspector.
 - Docker (para o Ollama e para a imagem do servidor).
 - Ollama local **ou** o serviço `ollama` do `docker-compose.yml`.
-- Pelo menos 5 GB livres para o modelo `llama3.1:8b` (modelos menores podem ser usados com
-  `OLLAMA_MODEL`).
+- Pelo menos 8 GB livres para a imagem do Ollama e o modelo `llama3.1:8b` (modelos menores reduzem
+  o requisito e podem ser usados com `OLLAMA_MODEL`).
 - Acesso à internet para a ViaCEP e para baixar a imagem/modelo.
 
 Antes de começar, confirme que a base automatizada está verde:
@@ -225,6 +225,7 @@ Preencha uma linha por execução. Use “Pendente” até o teste ser realmente
 | 2026-11-28 | Windows 10, Java 21, Inspector CLI | `tools/list` e as três tools | **Passou** | Saídas com 12 unidades, `PAGO` e Avenida Paulista. |
 | 2026-11-28 | Windows 10, Docker 29 | Build da imagem e `tools/list` no container | **Passou** | Imagem `loja-aurora-mcp` respondeu às 3 tools. |
 | 2026-11-28 | Windows 10, `mvn clean verify` | 24 unitários + 2 integrações | **Passou** | Build local com sucesso. |
+| 2026-11-28 | Windows 10, ViaCEP real | `consultar_cep` com `01310-100` | **Passou** | Avenida Paulista, Bela Vista, São Paulo/SP. |
 | — | — | Inspector web | **Pendente** | — |
 | — | — | Cliente com Ollama real | **Pendente** | Bloqueado neste ambiente por falta de espaço em disco; o E2E com mock passou. |
 | — | — | Claude Desktop | **Pendente** | — |
