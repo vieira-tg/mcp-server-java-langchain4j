@@ -127,7 +127,14 @@ docker build -t loja-aurora-mcp .
 npx @modelcontextprotocol/inspector docker run -i --rm loja-aurora-mcp
 ```
 
-## 7. Segurança e dados não confiáveis
+## 7. Validação manual
+
+Os testes que dependem de modelo real no Ollama, interface web do Inspector, Claude Desktop, Claude
+Code e indisponibilidade da ViaCEP são **manuais** e não fazem parte do CI. O roteiro completo,
+critérios de aprovação e tabela de registro estão em
+[`docs/validacao-manual.md`](validacao-manual.md).
+
+## 8. Segurança e dados não confiáveis
 
 - Argumentos vindos do cliente são validados por formato e tamanho antes de qualquer uso.
 - Resultados de tools são serializados como dados; nunca são interpretados como instrução.

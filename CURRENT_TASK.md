@@ -27,7 +27,8 @@ tiver sido executada.
 - [x] Documentar variáveis de ambiente e execução.
 - [x] Rodar `mvn -pl cliente-demo verify` (com o servidor já empacotado no reactor).
 - [x] Validar o caminho completo com um mock da API do Ollama (`ClienteDemoE2EIT`).
-- [ ] Validar uma conversa real com Ollama local (`llama3.1:8b` ou modelo equivalente).
+- [ ] Validar uma conversa real com Ollama local (`llama3.1:8b` ou modelo equivalente), conforme
+      [`docs/validacao-manual.md`](docs/validacao-manual.md).
 
 ## Etapa 3 — Teste de integração stdio
 
@@ -47,8 +48,22 @@ tiver sido executada.
 - [x] `LICENSE` MIT, `.env.example` e links.
 - [x] Validar no MCP Inspector (CLI oficial: `initialize`, `tools/list`, `tools/call`).
 - [x] Validar o caminho do cliente com a API do Ollama simulada (E2E).
-- [ ] Validar o cliente com um modelo real no Ollama local.
+- [ ] Validar o cliente com um modelo real no Ollama local (manual).
 - [x] CI verde após o push.
+
+## Etapa 5 — Validação manual
+
+Os roteiros completos, critérios de aprovação e template de registro estão em
+[`docs/validacao-manual.md`](docs/validacao-manual.md).
+
+- [x] Inspector CLI (`initialize`, `tools/list`, `tools/call`).
+- [ ] Inspector web.
+- [x] Docker build + `tools/list` no container.
+- [ ] Cliente demo com modelo real no Ollama.
+- [ ] Claude Desktop.
+- [ ] Claude Code.
+- [ ] ViaCEP real e cenário de indisponibilidade.
+- [ ] Preencher a tabela de registro da validação manual.
 
 ## Comandos de verificação
 
@@ -71,6 +86,8 @@ mvn clean package
 java -jar cliente-demo/target/cliente-demo-all.jar
 ```
 
+Roteiro manual completo: [`docs/validacao-manual.md`](docs/validacao-manual.md).
+
 ## Última validação local
 
 - `mvn clean verify`: **SUCCESS** (24 testes unitários no servidor + 2 testes de integração).
@@ -83,16 +100,20 @@ java -jar cliente-demo/target/cliente-demo-all.jar
 - Cliente E2E com Ollama simulado: `ClienteDemoE2EIT` passou (2 chamadas `/api/chat`).
 - Docker: `docker build -t loja-aurora-mcp .` concluído com sucesso; imagem respondeu a
   `tools/list` via Inspector.
-- GitHub Actions: workflow `CI` #1 concluído com sucesso nos jobs **Build e testes** e
-  **Imagem Docker** (commit `18b55c2`).
+- GitHub Actions: workflow `CI` #2 concluído com sucesso nos jobs **Build e testes** e
+  **Imagem Docker** (commit `4b3b1cd`), após o workflow #1 também verde (commit `18b55c2`).
 
 ## Bloqueios e dúvidas
 
 - Nenhum bloqueio técnico no código.
 - O módulo de servidor é comunitário e beta; qualquer atualização de versão exige nova validação do
   par núcleo/comunidade e do protocolo.
-- A validação com um modelo **real** no Ollama não foi executada neste ambiente: o disco `C:` ficou
-  sem espaço durante o download da imagem `ollama/ollama` e o Docker retornou
-  `read-only file system`. O caminho completo do cliente foi coberto pelo `ClienteDemoE2EIT`, que
-  simula a API do Ollama e executa a tool real no servidor stdio. Para fechar essa validação, rode
-  localmente `ollama pull llama3.1:8b` e `java -jar cliente-demo/target/cliente-demo-all.jar`.
+- A validação com um modelo **real** no Ollama e com os clientes externos será feita
+  **manualmente**, seguindo [`docs/validacao-manual.md`](docs/validacao-manual.md). O caminho
+  determinístico já é coberto pelo `ClienteDemoE2EIT`, que simula a API do Ollama e executa a tool
+  real no servidor stdio.
+- Neste ambiente, o download da imagem `ollama/ollama` falhou porque o disco `C:` ficou sem espaço
+  (`read-only file system`). Isso não afeta o código, o CI ou os testes automatizados; apenas a
+  execução manual com modelo real fica para o ambiente com espaço suficiente.
+- Para concluir a validação manual, rode `ollama pull llama3.1:8b`, inicie o cliente e preencha a
+  tabela de registro em `docs/validacao-manual.md`.

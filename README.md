@@ -332,8 +332,24 @@ Inspector, passe o comando `docker run -i --rm loja-aurora-mcp` ao Inspector.
 | `ClienteDemoE2EIT` | JAR do cliente + API do Ollama simulada: tool call, execução MCP e resposta final. |
 
 Os testes de integração cobrem o contrato real do protocolo, incluindo schema das tools,
-serialização dos records e o laço de tool calling do `AiServices`. O modelo real é validado
-manualmente porque depende de download e de capacidade de tool calling do Ollama.
+serialização dos records e o laço de tool calling do `AiServices`.
+
+### Validação manual
+
+As integrações que dependem de modelo local, interface gráfica ou clientes externos **não** são
+executadas pelo CI. Elas serão validadas manualmente e registradas em
+[`docs/validacao-manual.md`](docs/validacao-manual.md), que contém:
+
+- roteiro do Inspector web e da CLI;
+- conversa real com `llama3.1:8b` no Ollama, incluindo estoque, pedido, CEP e erros;
+- configuração do Claude Desktop e do Claude Code;
+- execução do container Docker;
+- teste da ViaCEP real e de indisponibilidade;
+- tabela de registro com data, ambiente, resultado e evidência.
+
+O teste E2E automatizado usa um mock da API do Ollama e cobre o caminho determinístico. A resposta
+com um modelo real é uma validação manual porque depende do download do modelo e da qualidade do
+tool calling de cada modelo.
 
 ## Segurança e limites
 
