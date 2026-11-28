@@ -1,0 +1,20 @@
+# O servidor MCP usa stdio: ele é um subprocesso do cliente, não um serviço de
+# rede. Por isso o compose sobe apenas o Ollama. O cliente roda no host e
+# inicia `java -jar servidor/target/servidor.jar` via StdioMcpTransport.
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: loja-aurora-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+volumes:
+  ollama:
