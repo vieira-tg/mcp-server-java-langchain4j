@@ -1,24 +1,39 @@
-# Compiled class file
-*.class
-
-# Log file
-*.log
-
-# BlueJ files
-*.ctxt
-
-# Mobile Tools for Java (J2ME)
-.mtj.tmp/
-
-# Package Files #
+# Build Maven
+target/
+**/target/
+release.properties
+dependency-reduced-pom.xml
 *.jar
 *.war
 *.nar
 *.ear
+
+# Logs e diagnósticos
+*.log
+hs_err_pid*
+replay_pid*
+
+# Ambiente e segredos
+.env
+.env.*
+!.env.example
+
+# IDEs e sistemas operacionais
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+.DS_Store
+Thumbs.db
+
+# Bytecode e pacotes
+*.class
 *.zip
 *.tar.gz
 *.rar
 
-# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
-hs_err_pid*
-replay_pid*
+# Ferramentas locais
+node_modules/
+.mvn/wrapper/maven-wrapper.jar

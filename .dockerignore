@@ -1,0 +1,16 @@
+.git
+.github
+.idea
+.vscode
+**/target
+**/*.log
+.env
+.env.*
+node_modules
+README.md
+AI_RULES.md
+ARCHITECTURE.md
+CONTEXT.md
+CURRENT_TASK.md
+docs
+docker-compose.yml
